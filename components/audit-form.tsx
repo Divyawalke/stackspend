@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function AuditForm() {
   const [tool, setTool] = useState("");
@@ -9,6 +9,35 @@ export default function AuditForm() {
   const [seats, setSeats] = useState("");
   const [teamSize, setTeamSize] = useState("");
   const [useCase, setUseCase] = useState("");
+    // LOAD SAVED DATA
+  useEffect(() => {
+    const savedData = localStorage.getItem("audit-form");
+
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+
+      setTool(parsed.tool || "");
+      setPlan(parsed.plan || "");
+      setMonthlySpend(parsed.monthlySpend || "");
+      setSeats(parsed.seats || "");
+      setTeamSize(parsed.teamSize || "");
+      setUseCase(parsed.useCase || "");
+    }
+  }, []);
+
+  // SAVE DATA
+  useEffect(() => {
+    const formData = {
+      tool,
+      plan,
+      monthlySpend,
+      seats,
+      teamSize,
+      useCase,
+    };
+
+    localStorage.setItem("audit-form", JSON.stringify(formData));
+  }, [tool, plan, monthlySpend, seats, teamSize, useCase]);
 
   return (
     <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-8">
