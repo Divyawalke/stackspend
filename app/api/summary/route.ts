@@ -12,11 +12,10 @@ export async function POST(req: Request) {
     return NextResponse.json({
       summary,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
-        summary:
-          "We found several opportunities to optimize your AI spending.",
+        error: "Failed to generate summary",
       },
       {
         status: 500,

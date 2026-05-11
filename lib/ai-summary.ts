@@ -4,8 +4,14 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+type Recommendation = {
+  title?: string;
+  description?: string;
+  monthlySavings?: number;
+};
+
 export async function generateAISummary(
-  recommendations: any[]
+  recommendations: Recommendation[]
 ) {
   try {
     const prompt = `
@@ -25,15 +31,16 @@ Requirements:
 - Keep it under 120 words
 `;
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
+    const response =
+      await openai.chat.completions.create({
+        model: "gpt-4.1-mini",
+        messages: [
+          {
+            role: "user",
+            content: prompt,
+          },
+        ],
+      });
 
     return (
       response.choices[0].message.content ||

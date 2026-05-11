@@ -155,7 +155,7 @@ export default function LeadForm() {
           </p>
 
           <p className="mt-1 text-sm text-gray-300">
-            We've emailed your audit summary and optimization insights.
+            We&apos;ve emailed your audit summary and optimization insights.
           </p>
         </div>
       )}
