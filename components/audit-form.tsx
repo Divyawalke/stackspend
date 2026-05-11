@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { runAudit } from "@/lib/audit-engine";
+import { v4 as uuidv4 } from "uuid";
 
 export default function AuditForm() {
   const [tool, setTool] = useState("");
@@ -44,7 +45,7 @@ export default function AuditForm() {
     localStorage.setItem("audit-form", JSON.stringify(formData));
   }, [tool, plan, monthlySpend, seats, teamSize, useCase]);
 
-  // RUN AUDIT
+  // RUN AUDIT + CREATE SHAREABLE URL
   const handleAudit = () => {
     const auditResults = runAudit({
       tool,
@@ -55,12 +56,33 @@ export default function AuditForm() {
       useCase,
     });
 
+    const auditId = uuidv4();
+
+    const auditData = {
+      id: auditId,
+      tool,
+      plan,
+      monthlySpend,
+      seats,
+      teamSize,
+      useCase,
+      results: auditResults,
+    };
+
+    // SAVE CURRENT AUDIT
+    localStorage.setItem(
+      `audit-${auditId}`,
+      JSON.stringify(auditData)
+    );
+
+    // SAVE FOR RESULTS PAGE
     localStorage.setItem(
       "audit-results",
       JSON.stringify(auditResults)
     );
 
-    router.push("/results");
+    // REDIRECT TO PUBLIC AUDIT PAGE
+    router.push(`/audit/${auditId}`);
   };
 
   return (
