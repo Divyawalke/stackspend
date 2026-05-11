@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { runAudit } from "@/lib/audit-engine";
 
 export default function AuditForm() {
   const [tool, setTool] = useState("");
@@ -9,7 +11,10 @@ export default function AuditForm() {
   const [seats, setSeats] = useState("");
   const [teamSize, setTeamSize] = useState("");
   const [useCase, setUseCase] = useState("");
-    // LOAD SAVED DATA
+
+  const router = useRouter();
+
+  // LOAD SAVED DATA
   useEffect(() => {
     const savedData = localStorage.getItem("audit-form");
 
@@ -38,6 +43,25 @@ export default function AuditForm() {
 
     localStorage.setItem("audit-form", JSON.stringify(formData));
   }, [tool, plan, monthlySpend, seats, teamSize, useCase]);
+
+  // RUN AUDIT
+  const handleAudit = () => {
+    const auditResults = runAudit({
+      tool,
+      plan,
+      monthlySpend: Number(monthlySpend),
+      seats: Number(seats),
+      teamSize: Number(teamSize),
+      useCase,
+    });
+
+    localStorage.setItem(
+      "audit-results",
+      JSON.stringify(auditResults)
+    );
+
+    router.push("/results");
+  };
 
   return (
     <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-white/10 bg-white/5 p-8">
@@ -147,7 +171,10 @@ export default function AuditForm() {
         </div>
       </div>
 
-      <button className="mt-8 w-full rounded-xl bg-white py-4 font-semibold text-black transition hover:bg-gray-200">
+      <button
+        onClick={handleAudit}
+        className="mt-8 w-full rounded-xl bg-white py-4 font-semibold text-black transition hover:bg-gray-200"
+      >
         Generate Audit Report
       </button>
     </div>
