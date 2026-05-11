@@ -30,15 +30,33 @@ export default function LeadForm() {
         },
       ]);
 
-    setLoading(false);
-
+    // HANDLE DATABASE ERROR
     if (error) {
-  console.error(error);
+      console.error(error);
 
-  alert(error.message);
+      setLoading(false);
 
-  return;
-}
+      alert(error.message);
+
+      return;
+    }
+
+    // SEND TRANSACTIONAL EMAIL
+    try {
+      await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+        }),
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    setLoading(false);
 
     setSuccess(true);
 
@@ -102,7 +120,7 @@ export default function LeadForm() {
 
       {success && (
         <p className="mt-4 text-green-400">
-          Audit saved successfully!
+          Audit saved successfully! Check your email.
         </p>
       )}
     </div>
