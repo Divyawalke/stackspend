@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import LeadForm from "@/components/lead-form";
 
 type Recommendation = {
   tool: string;
@@ -155,6 +156,9 @@ export default function PublicAuditPage() {
             </button>
           </div>
         </div>
+
+        {/* LEAD FORM */}
+        <LeadForm />
       </div>
     </main>
   );
