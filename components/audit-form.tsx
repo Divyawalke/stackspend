@@ -13,6 +13,9 @@ export default function AuditForm() {
   const [teamSize, setTeamSize] = useState("");
   const [useCase, setUseCase] = useState("");
 
+  // LOADING STATE
+  const [loading, setLoading] = useState(false);
+
   const router = useRouter();
 
   // LOAD SAVED DATA
@@ -47,6 +50,15 @@ export default function AuditForm() {
 
   // RUN AUDIT + CREATE SHAREABLE URL
   const handleAudit = () => {
+    // VALIDATION
+    if (!tool || !plan || !monthlySpend) {
+      alert("Please complete all required fields");
+
+      return;
+    }
+
+    setLoading(true);
+
     const auditResults = runAudit({
       tool,
       plan,
@@ -193,11 +205,15 @@ export default function AuditForm() {
         </div>
       </div>
 
+      {/* BUTTON */}
       <button
         onClick={handleAudit}
-        className="mt-8 w-full rounded-xl bg-white py-4 font-semibold text-black transition hover:bg-gray-200"
+        disabled={loading}
+        className="mt-8 w-full rounded-xl bg-white py-4 font-semibold text-black transition hover:bg-gray-200 disabled:opacity-50"
       >
-        Generate Audit Report
+        {loading
+          ? "Generating Audit..."
+          : "Generate Audit Report"}
       </button>
     </div>
   );

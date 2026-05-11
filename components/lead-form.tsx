@@ -11,9 +11,22 @@ export default function LeadForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
+  // HONEYPOT FIELD
+  const [website, setWebsite] = useState("");
+
   const handleSubmit = async () => {
-    if (!email) {
-      alert("Email is required");
+    // BLOCK BOTS
+    if (website) {
+      return;
+    }
+
+    // EMAIL VALIDATION
+    const emailRegex =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email");
+
       return;
     }
 
@@ -64,6 +77,7 @@ export default function LeadForm() {
     setCompany("");
     setRole("");
     setTeamSize("");
+    setWebsite("");
   };
 
   return (
@@ -77,6 +91,7 @@ export default function LeadForm() {
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {/* EMAIL */}
         <input
           type="email"
           placeholder="Email Address"
@@ -85,6 +100,7 @@ export default function LeadForm() {
           className="rounded-xl border border-white/10 bg-black p-3"
         />
 
+        {/* COMPANY */}
         <input
           type="text"
           placeholder="Company Name"
@@ -93,6 +109,7 @@ export default function LeadForm() {
           className="rounded-xl border border-white/10 bg-black p-3"
         />
 
+        {/* ROLE */}
         <input
           type="text"
           placeholder="Your Role"
@@ -101,6 +118,7 @@ export default function LeadForm() {
           className="rounded-xl border border-white/10 bg-black p-3"
         />
 
+        {/* TEAM SIZE */}
         <input
           type="number"
           placeholder="Team Size"
@@ -108,8 +126,19 @@ export default function LeadForm() {
           onChange={(e) => setTeamSize(e.target.value)}
           className="rounded-xl border border-white/10 bg-black p-3"
         />
+
+        {/* HONEYPOT FIELD */}
+        <input
+          type="text"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
+      {/* BUTTON */}
       <button
         onClick={handleSubmit}
         disabled={loading}
@@ -118,10 +147,17 @@ export default function LeadForm() {
         {loading ? "Saving..." : "Save Audit"}
       </button>
 
+      {/* SUCCESS MESSAGE */}
       {success && (
-        <p className="mt-4 text-green-400">
-          Audit saved successfully! Check your email.
-        </p>
+        <div className="mt-6 rounded-2xl border border-green-500/20 bg-green-500/10 p-4">
+          <p className="font-semibold text-green-400">
+            Audit saved successfully
+          </p>
+
+          <p className="mt-1 text-sm text-gray-300">
+            We've emailed your audit summary and optimization insights.
+          </p>
+        </div>
       )}
     </div>
   );
