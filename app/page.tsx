@@ -1,3 +1,4 @@
+import AuditForm from "@/components/audit-form";
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-black text-white">
@@ -51,6 +52,7 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+      <AuditForm />
     </main>
   );
 }
